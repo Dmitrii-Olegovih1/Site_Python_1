@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Типы данных в Python</h1>
+
+<h2>Числовые типы</h2>
+<ul>
+    <li><strong>int</strong> — целые числа: <code>10, -5, 1000</code></li>
+    <li><strong>float</strong> — числа с плавающей точкой: <code>3.14, -0.001, 2.0</code></li>
+    <li><strong>complex</strong> — комплексные числа: <code>3+4j</code></li>
+</ul>
+
+<h2>Строки (str)</h2>
+<pre><code class="language-python">text = "Привет, мир!"
+print(text[0])      # П
+print(text.upper()) # ПРИВЕТ, МИР!
+print(len(text))    # 12</code></pre>
+
+<h2>Списки (list)</h2>
+<p>Изменяемый, упорядоченный набор элементов.</p>
+<pre><code class="language-python">numbers = [1, 2, 3, 4]
+numbers.append(5)
+numbers[0] = 10
+print(numbers)  # [10, 2, 3, 4, 5]</code></pre>
+
+<h2>Кортежи (tuple)</h2>
+<p>Неизменяемый, упорядоченный набор.</p>
+<pre><code class="language-python">colors = ("red", "green", "blue")
+# colors[0] = "yellow"  # Ошибка!</code></pre>
+
+<h2>Словари (dict)</h2>
+<p>Неупорядоченный набор пар ключ-значение.</p>
+<pre><code class="language-python">person = {"name": "Иван", "age": 30}
+person["city"] = "Москва"
+print(person["name"])  # Иван</code></pre>
+
+<h2>Множества (set)</h2>
+<p>Неупорядоченный набор уникальных элементов.</p>
+<pre><code class="language-python">unique = {1, 2, 3, 3, 2}
+print(unique)  # {1, 2, 3}
+unique.add(4)</code></pre>
+
+<h2>Логический тип (bool)</h2>
+<p>Значения <code>True</code> или <code>False</code>.</p>
+
+<h2>NoneType (None)</h2>
+<p>Обозначает отсутствие значения.</p>
+{% endblock %}

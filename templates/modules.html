@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Модули и библиотеки Python</h1>
+
+<h2>Импорт модулей</h2>
+<pre><code class="language-python">import math
+from random import randint
+import os as operating_system
+
+print(math.sqrt(16))        # 4.0
+print(randint(1, 10))       # случайное число
+print(operating_system.getcwd())  # текущая директория</code></pre>
+
+<h2>Стандартные модули</h2>
+
+<h3>math — математические функции</h3>
+<pre><code class="language-python">import math
+print(math.pi)          # 3.14159...
+print(math.factorial(5)) # 120
+print(math.sin(math.radians(90)))  # 1.0</code></pre>
+
+<h3>random — генерация случайных чисел</h3>
+<pre><code class="language-python">import random
+print(random.random())      # float от 0 до 1
+print(random.choice(["камень", "ножницы", "бумага"]))
+random.shuffle(my_list)     # перемешивание списка</code></pre>
+
+<h3>datetime — работа с датой и временем</h3>
+<pre><code class="language-python">from datetime import datetime, timedelta
+now = datetime.now()
+print(now.strftime("%Y-%m-%d %H:%M:%S"))
+tomorrow = now + timedelta(days=1)</code></pre>
+
+<h3>os — взаимодействие с операционной системой</h3>
+<pre><code class="language-python">import os
+print(os.name)           # 'nt' для Windows, 'posix' для Linux/Mac
+os.mkdir("new_folder")   # создать папку
+files = os.listdir(".")  # список файлов в текущей папке</code></pre>
+
+<h3>sys — системные параметры</h3>
+<pre><code class="language-python">import sys
+print(sys.version)       # версия Python
+print(sys.argv)          # аргументы командной строки
+sys.exit(0)              # завершить программу</code></pre>
+
+<h2>Установка сторонних модулей</h2>
+<p>Используйте pip: <code>pip install requests</code></p>
+<p>Пример с requests:</p>
+<pre><code class="language-python">import requests
+response = requests.get("https://api.github.com")
+print(response.status_code)</code></pre>
+{% endblock %}

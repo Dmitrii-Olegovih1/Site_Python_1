@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Функции в Python</h1>
+
+<h2>Определение функции</h2>
+<pre><code class="language-python">def greet(name):
+    """Функция приветствия"""
+    return f"Привет, {name}!"
+
+print(greet("Алексей"))  # Привет, Алексей!</code></pre>
+
+<h2>Аргументы функции</h2>
+<h3>Позиционные и именованные аргументы</h3>
+<pre><code class="language-python">def describe_pet(name, animal_type="собака"):
+    print(f"У меня есть {animal_type} по кличке {name}.")
+
+describe_pet("Рекс")                # animal_type по умолчанию
+describe_pet("Мурка", "кошка")
+describe_pet(animal_type="хомяк", name="Хома")</code></pre>
+
+<h3>Произвольное количество аргументов</h3>
+<pre><code class="language-python">def sum_all(*args):
+    return sum(args)
+
+print(sum_all(1, 2, 3, 4))  # 10
+
+def print_info(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+print_info(name="Ольга", age=28)</code></pre>
+
+<h2>Возврат значения</h2>
+<pre><code class="language-python">def square(x):
+    return x ** 2
+
+result = square(5)  # 25</code></pre>
+
+<h2>Lambda-функции</h2>
+<p>Короткие анонимные функции.</p>
+<pre><code class="language-python">multiply = lambda a, b: a * b
+print(multiply(3, 4))  # 12
+
+# Использование с map/filter
+numbers = [1, 2, 3, 4]
+squared = list(map(lambda x: x**2, numbers))
+print(squared)  # [1, 4, 9, 16]</code></pre>
+
+<h2>Область видимости переменных</h2>
+<pre><code class="language-python">x = 10          # глобальная
+
+def my_func():
+    y = 5       # локальная
+    global x
+    x = 20      # изменяем глобальную
+    print(x, y)
+
+my_func()  # 20 5
+print(x)   # 20</code></pre>
+{% endblock %}

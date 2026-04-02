@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Синтаксис Python</h1>
+<p>Python отличается чистым и лаконичным синтаксисом. Блоки кода выделяются отступами (пробелами), а не фигурными скобками.</p>
+
+<h2>Переменные и типы данных</h2>
+<p>Python — язык с динамической типизацией. Тип переменной определяется автоматически.</p>
+<pre><code class="language-python">name = "Анна"      # str
+age = 25           # int
+height = 1.68      # float
+is_student = True  # bool</code></pre>
+
+<h2>Условные операторы</h2>
+<pre><code class="language-python">score = 85
+if score >= 90:
+    print("Отлично!")
+elif score >= 70:
+    print("Хорошо")
+else:
+    print("Можно лучше")</code></pre>
+
+<h2>Циклы</h2>
+<h3>Цикл for</h3>
+<pre><code class="language-python">fruits = ["яблоко", "банан", "вишня"]
+for fruit in fruits:
+    print(fruit)</code></pre>
+
+<h3>Цикл while</h3>
+<pre><code class="language-python">count = 0
+while count < 5:
+    print(count)
+    count += 1</code></pre>
+
+<h2>Обработка исключений</h2>
+<pre><code class="language-python">try:
+    number = int(input("Введите число: "))
+    print(10 / number)
+except ValueError:
+    print("Это не число!")
+except ZeroDivisionError:
+    print("Делить на ноль нельзя!")</code></pre>
+
+<h2>Комментарии</h2>
+<pre><code class="language-python"># Это однострочный комментарий
+"""
+Многострочный
+комментарий
+"""</code></pre>
+{% endblock %}

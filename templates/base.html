@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{ title|default('Python Справочник') }}</title>
+    <meta name="description" content="{{ description|default('Справочник по языку программирования Python: синтаксис, типы данных, функции, модули. Примеры кода и пояснения.') }}">
+    <meta name="keywords" content="{{ keywords|default('python, питон, справочник, учебник, программирование') }}">
+    <meta name="author" content="Python Reference">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="http://127.0.0.1:5000{{ request.path }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Подсветка кода highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="/">🐍 Python Справочник</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/syntax">Синтаксис</a></li>
+                    <li><a href="/datatypes">Типы данных</a></li>
+                    <li><a href="/functions">Функции</a></li>
+                    <li><a href="/modules">Модули</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Python Справочник | Сайт создан для помощи в изучении Python</p>
+            <p><a href="/sitemap.xml">Карта сайта</a> | <a href="/robots.txt">robots.txt</a></p>
+        </div>
+    </footer>
+</body>
+</html>
